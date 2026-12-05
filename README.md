@@ -2,7 +2,7 @@
 
 [![RISC-V ISA Build](https://github.com/riscv/riscv-isa-manual/actions/workflows/isa-build.yml/badge.svg)](https://github.com/riscv/riscv-isa-manual/actions/workflows/isa-build.yml)
 
-This repository contains the source files for the RISC-V Instruction Set Manual.
+This repository contains the source files for the RISC-V Instruction Set Manual (ISA).
 
 This work is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). See the [LICENSE](LICENSE) file for details.
 
