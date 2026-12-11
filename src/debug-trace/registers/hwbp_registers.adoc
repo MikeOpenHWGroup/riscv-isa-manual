@@ -57,7 +57,7 @@ and read {csr-tdata1} to see that {tdata1-type} is non-zero.
 Since triggers can be used both by Debug Mode and M-mode, the external
 debugger must restore this register if it modifies it.
 
-[#norm:tselect_rw]#This CSR is read/write.#
+This CSR is read/write.
 
 [bytefield]
 ----
@@ -110,8 +110,8 @@ a|
 [#norm:tdata1_type_none]#0 (none): There is no trigger at this {csr-tselect}.#
 
 
-1 (legacy): The trigger is a legacy SiFive address match trigger. These
-should not be implemented and aren't further documented here.
+[#norm:tdata1_type_legacy]#1 (legacy): The trigger is a legacy SiFive address match trigger. These
+should not be implemented and aren't further documented here.#
 
 
 [#norm:tdata1_type_mcontrol]#2 (mcontrol): The trigger is an address/data match trigger. The remaining bits
@@ -140,7 +140,7 @@ should be used instead of type 2 in newer implementations.#
 remaining bits in this register act as described in {csr-tmexttrigger}.#
 
 
-12--14 (custom): These trigger types are available for non-standard use.
+[#norm:tdata1_type_custom]#12--14 (custom): These trigger types are available for non-standard use.#
 
 
 [#norm:tdata1_type_disabled]#15 (disabled): This trigger is disabled. In this state, {csr-tdata2} and
@@ -271,16 +271,18 @@ Writing this read/write CSR has no effect.
 |[[tinfo-version]] `((version))`
 a|[#norm:tinfo_version_op]#Contains the version of the Sdtrig extension implemented.#
 
-[#norm:tinfo_version_0]#0 (0): Supports triggers as described in this spec at commit 5a5c078,
-made on February 2, 2023.#
+[[norm:tinfo_version_0]]
+--
+0 (0): Supports triggers as described in this spec at commit 5a5c078,
+made on February 2, 2023.
 
 In these older versions:
 
-[[norm:tinfo_version_0_list]]
 . {csr-mcontrol6} has a timing bit identical to {mcontrol-timing}.
 . {mcontrol6-hit0} behaves just as {mcontrol-hit}.
 . {mcontrol6-hit1} is read-only 0.
 . Encodings for {mcontrol6-size} for access sizes larger than 64 bits are different.
+--
 
 
 [#norm:tinfo_version_1]#1 (1): Supports triggers as described in the ratified version 1.0 of
@@ -627,9 +629,9 @@ though the load will not update its destination register.# Debuggers
 should consider this when setting such breakpoints on, for example,
 memory-mapped I/O addresses.
 
-If an instruction matches this trigger and the instruction performs
+[#norm:mcontrol_timing_multi]#If an instruction matches this trigger and the instruction performs
 multiple memory accesses, it is UNSPECIFIED which memory accesses
-have completed before the trigger fires.
+have completed before the trigger fires.#
 
 
 [#norm:mcontrol_timing_after]#1 (after): The action for this trigger will be taken after the instruction
@@ -642,9 +644,9 @@ preserve the program flow.#
 
 Most hardware will only implement one timing or the other, possibly
 dependent on {mcontrol-select}, {mcontrol-execute},
-{mcontrol-load}, and {mcontrol-store}. [#norm:mcontrol_timing_reports]#This bit
+{mcontrol-load}, and {mcontrol-store}. This bit
 primarily exists for the hardware to communicate to the debugger
-what will happen.# [#norm:mcontrol_timing_writable]#Hardware may implement the bit fully writable#, in
+what will happen. [#norm:mcontrol_timing_writable]#Hardware may implement the bit fully writable#, in
 which case the debugger has a little more control.
 
 Data load triggers with {mcontrol-timing} of 0 will result in the same load

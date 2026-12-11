@@ -228,7 +228,7 @@ them as follows:
 
 . [#norm:Sdtrig_A_lr_load]#`lr` instructions are loads.#
 . [#norm:Sdtrig_A_sc_store]#Successful `sc` instructions are stores.#
-. It is UNSPECIFIED whether failing `sc` instructions are stores or not.
+. [#norm:Sdtrig_A_sc_fail_unspecified]#It is UNSPECIFIED whether failing `sc` instructions are stores or not.#
 . [#norm:Sdtrig_A_amo_load]#Each AMO instruction is a load for the read portion of the operation.
 The address is always available to trigger on, although the value loaded
 might not be, depending on the hardware implementation.#
@@ -368,7 +368,7 @@ that writing 0 to {csr-tdata1} disables the trigger, and leaves it in a state wh
 
 As a result, a debugger can write any supported trigger as follows:
 
-. Write 0 to {csr-tdata1}. [#norm:Sdtrig_tdata1_write0_nonzero]#(This will result in {csr-tdata1} containing a non-zero value, since the register is *WARL*.)#
+. Write 0 to {csr-tdata1}. (This will result in {csr-tdata1} containing a non-zero value, since the register is *WARL*.)
 . Write desired values to {csr-tdata2} and {csr-tdata3}.
 . Write desired value to {csr-tdata1}.
 
