@@ -49,8 +49,8 @@ set `vstart` appropriately.
 . If {dcsr-stoptime} is 0 then `time` continues to update. If it is 1 then `time` will not update. It will resynchronize with `time` after leaving Debug Mode.
 . [#norm:Sdext_debug_mode_stall_nop]#Instructions that place the hart into a stalled state act as a `nop`.
 This includes `wfi`, `wrs.sto`, and `wrs.nto`.#
-. Almost all instructions that change the privilege mode have UNSPECIFIED behavior.
-This includes `ecall`, `mret`, `sret`, and `uret`. (To change the
+. [#norm:Sdext_debug_mode_priv_change_unspecified]#Almost all instructions that change the privilege mode have UNSPECIFIED behavior.
+This includes `ecall`, `mret`, `sret`, and `uret`.# (To change the
 privilege mode, the debugger can write {dcsr-prv} and {dcsr-v} in {csr-dcsr}). [#norm:Sdext_debug_mode_ebreak_ends_progbuf]#The only exception is
 `ebreak`, which ends execution of the Program Buffer when executed.#
 . [#norm:Sdext_debug_mode_xfer_into_progbuf]#All control transfer instructions may act as illegal instructions if
